@@ -1,0 +1,24 @@
+# KoKDNS Configuration
+
+listen:
+  address: "0.0.0.0"
+  port: 15353
+  protocols:
+    - udp
+    - tcp
+
+upstream:
+  servers:
+    - "8.8.8.8:53"
+    - "1.1.1.1:53"
+    - "9.9.9.9:53"
+  timeout: 5s
+
+cache:
+  enabled: true
+  max_entries: 10000
+  default_ttl: 300s
+
+logging:
+  level: "info"    # debug, info, warn, error
+  format: "text"   # json or text
